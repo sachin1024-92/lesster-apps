@@ -1,5 +1,5 @@
 import os, html
-EMAIL="princendlesster@gmail.com"
+CONTACT_URL="https://github.com/sachin1024-92/lesster-apps/issues"
 DATE="17 November 2026"
 BASE="/lesster-apps"
 CSS="""body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:0 auto;padding:24px 18px;line-height:1.6;color:#1b1b1f;background:#fff}h1{font-size:1.7rem;margin-bottom:.2em}h2{font-size:1.15rem;margin-top:1.6em}a{color:#0b57d0}.muted{color:#5f6368;font-size:.92rem}ul{padding-left:1.2em}.card{border:1px solid #e0e0e0;border-radius:12px;padding:14px 16px;margin:12px 0}.card h3{margin:0 0 4px}footer{margin-top:40px;border-top:1px solid #eee;padding-top:12px;font-size:.88rem;color:#5f6368}"""
@@ -183,13 +183,13 @@ def page(title, inner):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="robots" content="index,follow"><style>{CSS}</style></head>
 <body>{inner}
-<footer>Lesster Apps &middot; Contact: <a href="mailto:{EMAIL}">{EMAIL}</a></footer>
+<footer>Lesster Apps &middot; Contact: <a href="{CONTACT_URL}">GitHub Issues</a></footer>
 </body></html>
 """
 os.makedirs("out/apps", exist_ok=True)
 cards="".join(f'<div class="card"><h3>{a["name"]}</h3><p>{a["blurb"]}</p><p class="muted">Package: {a["pkg"]} &middot; <a href="{BASE}/apps/{a["slug"]}/privacy/">Privacy policy</a></p></div>' for a in APPS)
 idx=f"""<h1>Lesster Apps</h1><p>Small, privacy-first Android apps for everyday problems in India. Most of our apps work offline and keep your data on your phone.</p>{cards}
-<h2>Contact and support</h2><p>Questions, bug reports or data requests: <a href="mailto:{EMAIL}">{EMAIL}</a></p>"""
+<h2>Contact and support</h2><p>Questions, bug reports or data requests: <a href="{CONTACT_URL}">GitHub Issues</a></p>"""
 open("out/apps/index.html","w").write(page("Lesster Apps", idx))
 open("out/index.html","w").write(page("Lesster Apps", idx))
 for a in APPS:
@@ -197,7 +197,7 @@ for a in APPS:
 <h2>Data retention and deletion</h2><p>Because your data is kept on your device, you control it. You can delete it at any time from within the app where available, by clearing the app's storage in Android Settings, or by uninstalling the app. We hold no copy of it on our side, so there is nothing for us to delete; you can still email us with any privacy request and we will reply within 30 days.</p>
 <h2>Children</h2><p>This app is not directed at children under 13, and we do not knowingly collect personal information from children.</p>
 <h2>Changes to this policy</h2><p>If we change this policy, we will update this page and the "Last updated" date below. Material changes will also be noted in the app's Google Play listing.</p>
-<h2>Contact</h2><p>Developer: Lesster<br>Email: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+<h2>Contact</h2><p>Developer: Lesster<br>Contact: <a href="{CONTACT_URL}">GitHub Issues</a></p>
 <p class="muted">Last updated: {DATE}</p>"""
     ads_intro = " The free version shows Google AdMob ads, described below." if a.get("ads") else ""
     inner=f"""<p class="muted"><a href="{BASE}/">&larr; Lesster Apps</a></p><h1>Privacy Policy: {a["name"]}</h1>
