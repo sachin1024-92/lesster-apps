@@ -3,7 +3,7 @@
 Small, privacy-first Android utilities for everyday problems in India. Most apps work offline and keep your data on your phone.
 
 **Privacy policies (GitHub Pages):** https://sachin1024-92.github.io/lesster-apps/  
-**Contact:** princendlesster@gmail.com
+**Contact:** [GitHub Issues](https://github.com/sachin1024-92/lesster-apps/issues)
 
 This repository hosts the public privacy policies and listing helpers for the Lesster suite. App source follows the same Kotlin stack as [FloatNote](https://github.com/sachin1024-92/daily-motivation-ai/tree/main/floating-notepad) (`play` + `foss` flavours, AdMob/Billing where noted, minSdk 26 / targetSdk 36).
 
